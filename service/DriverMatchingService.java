@@ -1,0 +1,31 @@
+package service;
+
+import enums.DriverStatus;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import model.Driver;
+import model.Location;
+
+public class DriverMatchingService {
+
+    private final List<Driver> drivers;
+
+    public DriverMatchingService(List<Driver> drivers) {
+        this.drivers = Objects.requireNonNull(drivers);
+    }
+
+    public Optional<Driver> findNearestDriver(Location pickupLocation) {
+
+        for (Driver driver : drivers) {
+
+            if (driver.getDriverStatus() == DriverStatus.AVAILABLE) {
+
+                Location driverLocation = driver.getCurrentLocation();
+
+            }
+        }
+
+        return Optional.empty();
+    }
+}
