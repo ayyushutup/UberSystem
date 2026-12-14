@@ -11,7 +11,7 @@ public class Location {
         this.address = address;
     }
 
-    public double getLattitude() {return latitude; }
+    public double getLatitude() {return latitude; }
     public double getLongitude() {return longitude; }
     public String getAddress() {return address; }
     

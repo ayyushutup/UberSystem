@@ -1,3 +1,4 @@
+
 package service;
 
 import enums.DriverStatus;
@@ -17,15 +18,31 @@ public class DriverMatchingService {
 
     public Optional<Driver> findNearestDriver(Location pickupLocation) {
 
+        Driver nearestDriver = null;
+        double minDistance = Double.MAX_VALUE;
+
         for (Driver driver : drivers) {
 
             if (driver.getDriverStatus() == DriverStatus.AVAILABLE) {
 
                 Location driverLocation = driver.getCurrentLocation();
 
+                if (driverLocation == null) {
+                    continue;
+                }
+
+                double distance = DistanceCalculator.calculateDistance(
+                    driverLocation,
+                    pickupLocation
+                );
+
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    nearestDriver = driver;
+                }
             }
         }
 
-        return Optional.empty();
+        return Optional.ofNullable(nearestDriver);
     }
 }
