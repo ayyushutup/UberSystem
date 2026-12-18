@@ -38,6 +38,24 @@ public class Ride {
         this.requestedAt = LocalDateTime.now();
     }
 
+    public Ride(
+    String rideId,
+    Rider rider,
+    Driver driver,
+    Location pickupLocation,
+    Location dropLocation,
+    RideStatus status,
+    LocalDateTime requestedAt
+) {
+    this.rideId = rideId;
+    this.rider = rider;
+    this.driver = driver;
+    this.pickupLocation = pickupLocation;
+    this.dropLocation = dropLocation;
+    this.status = status;
+    this.requestedAt = requestedAt;
+}
+
     public String getRideId() {return rideId; }
     public Rider getRider() {return rider; }
     public Driver getDriver() {return driver; }
