@@ -1,6 +1,6 @@
 package service;
 
-import enums.DriverStatus;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 import model.Driver;
@@ -15,8 +15,8 @@ public class RideService {
     private final DriverMatchingService driverMatchingService;
 
     public RideService(RideRepository rideRepository, DriverMatchingService driverMatchingService) {
-        this.rideRepository = rideRepository;
-        this.driverMatchingService = driverMatchingService;
+        this.rideRepository = Objects.requireNonNull(rideRepository);
+        this.driverMatchingService = Objects.requireNonNull(driverMatchingService);
     }
 
     public Ride requestRide(Rider rider, Location pickupLocation, Location dropLocation) {
@@ -28,8 +28,12 @@ public class RideService {
         Optional<Driver> nearestDriver = driverMatchingService.findNearestDriver(pickupLocation);
 
         nearestDriver.ifPresent(driver -> {
-            ride.assignDriver(driver);
-            driver.setDriverStatus(DriverStatus.BUSY);
+            boolean assigned = driver.assignRide();
+
+            if(assigned) {
+                ride.assignDriver(driver);
+
+            }
 
         });
 
