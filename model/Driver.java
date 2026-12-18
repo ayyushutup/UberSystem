@@ -78,6 +78,15 @@ public class Driver extends User {
 
     }
 
+    public synchronized boolean assignRide() {
+        if (driverStatus != DriverStatus.AVAILABLE) {
+            return false;
+        }
+        driverStatus = DriverStatus.BUSY;
+
+        return true;
+    }
+
 
     
 }
